@@ -126,6 +126,30 @@ function MedicalVoiceAgent() {
         setLoading(false);
       };
       const handleMessage = (message: any) => {
+        // Handle status updates
+        if (message.type === "status-update") {
+          const { status, endedReason } = message;
+          console.log("Status update:", status, endedReason);
+          
+          if (status === "ended") {
+            setCallStarted(false);
+            setLoading(false);
+            
+            // Handle specific error reasons
+            if (endedReason?.includes("providerfault")) {
+              if (endedReason.includes("anthropic") || endedReason.includes("claude")) {
+                toast.error("Claude AI provider error. The AI service encountered an issue. Please try again.");
+              } else {
+                toast.error("AI provider error occurred. Please try again.");
+              }
+            } else if (endedReason?.includes("error")) {
+              toast.error("Call ended due to an error. Please try again.");
+            }
+          }
+          return;
+        }
+        
+        // Handle transcript messages
         if (message.type === "transcript") {
           const { role, transcriptType, transcript } = message;
           console.log(`${role}: ${transcript}`);
@@ -165,8 +189,8 @@ function MedicalVoiceAgent() {
           voiceId: selected?.voiceId,
         },
         model: {
-          provider: "deepseek",
-          model: "deepseek-v3",
+          provider: "anthropic",
+          model: "claude-sonnet-4-20250514",
           messages: [
             {
               role: "system",

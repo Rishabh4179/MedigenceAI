@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
       ", Conversation: " +
       JSON.stringify(messages);
     const completion = await openai.chat.completions.create({
-      model: "deepseek/deepseek-r1-0528:free",
+      model: "anthropic/claude-sonnet-4-20250514",
       messages: [
         { role: "system", content: REPORT_GEN_PROMPT },
         {role: "user",content: UserInput },

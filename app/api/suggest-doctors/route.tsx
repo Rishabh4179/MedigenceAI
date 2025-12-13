@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: "deepseek/deepseek-r1-0528-qwen3-8b:free",
+      model: "anthropic/claude-sonnet-4-20250514",
       messages: [
         { role: "system", content: JSON.stringify(AIDoctorAgents) },
         {
